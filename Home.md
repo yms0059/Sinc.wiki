@@ -7,27 +7,32 @@ SELECT EMP_ID,
 FROM   EMPLOYEE ;
 
 -------전체 테이블 가져오기------
+
 SELECT * FROM EMPLOYEE;
 
 -------SELECT 표현식-------
+
 SELECT	EMP_NAME,
 		SALARY*12,
 		( SALARY+( SALARY*BONUS_PCT))*12
 FROM EMPLOYEE;
 
 ------컬럼 별칭 구문----------------
+
 SELECT	EMP_NAME AS 이름,
 		SALARY*12 AS "1년 급여",
 		( SALARY+( SALARY*BONUS_PCT))*12 AS 총소득
 FROM EMPLOYEE;
 
 ---------리터럴----------------------
+
 SELECT	EMP_ID,
 		EMP_NAME,
 		'재직' AS 여부근무
 FROM EMPLOYEE;
 
 ------------DISTINCT------------
+
 SELECT	DISTINCT DEPT_ID
 FROM EMPLOYEE;
 
@@ -35,6 +40,7 @@ SELECT DISTINCT JOB_ID, DEPT_ID
 FROM EMPLOYEE;
 
 ---------------WHERE-----------------------
+
 SELECT	EMP_NAME AS 이름,
 		DEPT_ID AS 부서
 FROM EMPLOYEE
@@ -46,6 +52,7 @@ FROM EMPLOYEE
 WHERE SALARY>4000000;
 
 ------------WHERE AND OR 연산자------------
+
 SELECT	EMP_NAME AS 이름,
 		DEPT_ID AS 부서,
 		SALARY AS 급여
@@ -61,6 +68,7 @@ WHERE	DEPT_ID = '90'
 OR		DEPT_ID = '20';
 
 ------------연결 연산자--------------
+
 SELECT	EMP_ID||EMP_NAME||SALARY
 FROM 	EMPLOYEE;
 
@@ -80,6 +88,7 @@ WHERE	SALARY >= 3500000
 AND 	SALARY<=5500000;
 
 ----------2번째 논리 연산자---------
+
 SELECT	EMP_NAME, SALARY
 FROM	EMPLOYEE
 WHERE	EMP_NAME LIKE '김%';--LIKE앞에 NOT이 들어갈수도 있다
@@ -93,15 +102,18 @@ FROM	EMPLOYEE
 WHERE	PHONE LIKE '___9%';
 
 --------------------------------------------
+
 SELECT * FROM EMPLOYEE;
 
 -------------------------------------------
+
 SELECT	EMP_NAME,EMAIL
 FROM	EMPLOYEE
 --WHERE	EMAIL LIKE '____%'-- _와 데이터의_를 구분해야하는데 이때는 EXCAPE를 사용한다
 WHERE	EMAIL LIKE '___/_%' ESCAPE '/';--/말고 다른것을 주어도 상관없다 
 
 ----------논리연산자 IS NULL
+
 SELECT	EMP_NAME, MGR_ID, DEPT_ID
 FROM	EMPLOYEE
 WHERE	MGR_ID IS NULL
@@ -113,6 +125,7 @@ WHERE	DEPT_ID IS NULL
 AND		BONUS_PCT IS NOT NULL;
 
 ---------------IN 연산자--------------------
+
 SELECT	EMP_NAME, DEPT_ID, SALARY
 FROM	EMPLOYEE
 WHERE	DEPT_ID IN ('60','90');
@@ -126,16 +139,19 @@ OR 		DEPT_ID ='90';
 
 
 ----------1번------------------
+
 SELECT	DEPARTMENT_NAME AS "학과 명",
 		CATEGORY AS 계열
 FROM TB_DEPARTMENT;
 
 ----------2번------------------
 
+
 SELECT	DEPARTMENT_NAME||'의 정원은'||CAPACITY||'명 입니다' AS "학과별 정원"
 FROM TB_DEPARTMENT;
 
 ---------3번-----------------
+
 SELECT 	STUDENT_NAME
 FROM 	TB_STUDENT
 WHERE 	DEPARTMENT_NO= 
@@ -146,6 +162,7 @@ AND 	ABSENCE_YN='N';
 
 
 --------4번-----------------
+
 SELECT STUDENT_NAME
 FROM TB_STUDENT
 WHERE STUDENT_NO = 'A513079'
@@ -155,11 +172,13 @@ OR STUDENT_NO = 'A513110'
 OR STUDENT_NO = 'A513119';
 
 -----------5번----------------
+
 SELECT	DEPARTMENT_NAME,CATEGORY
 FROM TB_DEPARTMENT
 WHERE CAPACITY BETWEEN 20 AND 30;
 
 ---------6번-------------------
+
 SELECT * FROM TB_PROFESSOR
 SELECT PROFESSOR_NAME
 FROM TB_PROFESSOR
@@ -167,22 +186,26 @@ WHERE DEPARTMENT_NO IS NULL;
 
 
 ----------7번--------------
+
 SELECT STUDENT_NAME
 FROM TB_STUDENT
 WHERE DEPARTMENT_NO IS NULL
 
 
 --------8번------------------
+
 --SELECT * FROM TB_CLASS
 SELECT CLASS_NO
 FROM TB_CLASS
 WHERE PREATTENDING_CLASS_NO IS NOT NULL;
 
 --------9번------------
+
 SELECT DISTINCT CATEGORY
 FROM TB_DEPARTMENT
 
 -------10번------------
+
 SELECT STUDENT_NO,STUDENT_NAME,STUDENT_SSN
 FROM TB_STUDENT
 WHERE ABSENCE_YN ='N'
