@@ -156,11 +156,11 @@ public class Program
         {
             plucheck = new PluCheck();
             //PLU(상품정보)에 상품명, 상품 코드 상품가격 리스트에 추가
-            PLUVO plu1 = new PLUVO("바나나", "0", "1000");                 //상품명, **상품코드, 상품가격
-            PLUVO plu2 = new PLUVO("자몽", "1", "2000");
-            PLUVO plu3 = new PLUVO("사과", "2", "3000");
-            PLUVO plu4 = new PLUVO("배", "3", "4000");
-            PLUVO plu5 = new PLUVO("키위", "4", "5000");
+            PLUVO plu1 = new PLUVO("바나나", "1", "1000");                 //상품명, **상품코드, 상품가격
+            PLUVO plu2 = new PLUVO("자몽", "2", "2000");
+            PLUVO plu3 = new PLUVO("사과", "3", "3000");
+            PLUVO plu4 = new PLUVO("배", "4", "4000");
+            PLUVO plu5 = new PLUVO("키위", "5", "5000");
             plulist.Add(plu1);
             plulist.Add(plu2);
             plulist.Add(plu3);
@@ -174,23 +174,21 @@ public class Program
             string count = Console.ReadLine();
             int productcount = Convert.ToInt32(count);
             string[] input = new string[productcount];
-            string plu1, plu2, plu3 = "0";
-            string hapsan = "0";
+            string[] plu = new string[productcount];
+            int hapsan = 0;
 
             Console.WriteLine("상품코드를 입력하세요");
             for (int i = 0; i < input.Length; i++)
             {
                 input[i] = Console.ReadLine();
-                plu1 = plucheck.plu(plulist, input[i]);
-                if (plu1 != input[i]) {
-                    Console.WriteLine("등록된 상품이 없습니다");
-                }
-                
+                plu[i] = plucheck.plu(plulist, input[i]);
+                /* if (plu1 != input[i]) {
+                     Console.WriteLine("등록된 상품이 없습니다");
+                 }*/
+                Console.WriteLine(plu[i]);
+                hapsan = hapsan+Convert.ToInt32(plu[i]);
             }
-
-
-
-
+            Console.WriteLine("합산은임마{0}",hapsan);
 
         }//end scanMenu
     }//end ScanMenu class
@@ -208,11 +206,11 @@ public class Program
         {
             evtplu = new EvtPluCheck();
             //EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
-            EVTPLUVO evtplu1 = new EVTPLUVO("0", "900", "10", "1E");        //**상품코드, 행사금액, 율, **행사코드
-            EVTPLUVO evtplu2 = new EVTPLUVO("1", "1600", "20", "2E");
-            EVTPLUVO evtplu3 = new EVTPLUVO("2", "2100", "30", "3E");
-            EVTPLUVO evtplu4 = new EVTPLUVO("3", "2800", "30", "4E");
-            EVTPLUVO evtplu5 = new EVTPLUVO("4", "2500", "50", "5E");
+            EVTPLUVO evtplu1 = new EVTPLUVO("1", "900", "10", "1E");        //**상품코드, 행사금액, 율, **행사코드
+            EVTPLUVO evtplu2 = new EVTPLUVO("2", "1600", "20", "2E");
+            EVTPLUVO evtplu3 = new EVTPLUVO("3", "2100", "30", "3E");
+            EVTPLUVO evtplu4 = new EVTPLUVO("4", "2800", "30", "4E");
+            EVTPLUVO evtplu5 = new EVTPLUVO("5", "2500", "50", "5E");
             evtplulist.Add(evtplu1);
             evtplulist.Add(evtplu2);
             evtplulist.Add(evtplu3);
@@ -243,7 +241,8 @@ public class Program
                     string plu2 = evtplu.evtplu(evtplulist, input);
                     Console.WriteLine(plu2);
                     string plu3 = evt.evt(evtlist, plu2,plu.ProductPrice);
-                    return plu.ProductCode;
+                    //return plu.ProductCode;
+                    return plu3;
                 }
             }
             return "등록된 상품 코드가 없습니다.";
@@ -291,12 +290,25 @@ public class Program
                     switch (input)
                     {
                         case "1E":
-                            return "0";
-                    }
+                            return "1";
 
-                }
+                        case "2E":
+                            return "2";
 
-            }
+                        case "3E":
+                            return "3";
+
+                        case "4E":
+                            return "4";
+
+                        case "5E":
+                            return "5";
+
+                    }//end switch
+
+                }//end if
+            }// end foreach
+
             return "0";
         }//end evt method
 
