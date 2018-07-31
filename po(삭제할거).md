@@ -5,21 +5,6 @@ using System.Text;
 public class Program
 {
 	
-		
-	//EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
-	EVTPLUVO evtplu1 =new EVTPLUVO("0","900","10","1E");        //**상품코드, 행사금액, 율, **행사코드
-	EVTPLUVO evtplu2 =new EVTPLUVO("1","1600","20","2E");
-	EVTPLUVO evtplu3 =new EVTPLUVO("2","2100","30","3E");
-	EVTPLUVO evtplu4 =new EVTPLUVO("3","2800","30","4E");
-	EVTPLUVO evtplu5 =new EVTPLUVO("4","2500","50","5E");
-	//EVT(행사조건)
-	EVTVO evt1 =new EVTVO("0","N","100","10");                  //**행사코드, 1+1상품, 금액에누리, 율에누리
-	EVTVO evt2 =new EVTVO("1","N","200","20");
-	EVTVO evt3 =new EVTVO("2","N","300","30");
-	EVTVO evt4 =new EVTVO("3","Y","400","30");
-	EVTVO evt5 =new EVTVO("4","Y","500","50");
-	
-	
 	//---------------------------Main-------------------------------------------
 	public static void Main()
 	{	
@@ -165,6 +150,7 @@ public class Program
 	class ScanMenu
     {
         PluCheck plucheck; //상풍정보 클래스 생성
+		EvtPluCheck evtplu;//행사상품 클래스 생성
 		
         public string input = "";
 	    public List<PLUVO> plulist= new List<PLUVO>();
@@ -183,29 +169,37 @@ public class Program
 			plulist.Add(plu3);
 			plulist.Add(plu4);
 			plulist.Add(plu5);
+			//EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
+			EVTPLUVO evtplu1 =new EVTPLUVO("0","900","10","1E");        //**상품코드, 행사금액, 율, **행사코드
+			EVTPLUVO evtplu2 =new EVTPLUVO("1","1600","20","2E");
+			EVTPLUVO evtplu3 =new EVTPLUVO("2","2100","30","3E");
+			EVTPLUVO evtplu4 =new EVTPLUVO("3","2800","30","4E");
+			EVTPLUVO evtplu5 =new EVTPLUVO("4","2500","50","5E");
+			//EVT(행사조건)
+			EVTVO evt1 =new EVTVO("0","N","100","10");                  //**행사코드, 1+1상품, 금액에누리, 율에누리
+			EVTVO evt2 =new EVTVO("1","N","200","20");
+			EVTVO evt3 =new EVTVO("2","N","300","30");
+			EVTVO evt4 =new EVTVO("3","Y","400","30");
+			EVTVO evt5 =new EVTVO("4","Y","500","50");
 			
         }
 
         public void scanMenu() // 메뉴 선택
         {
 			
-			plucheck.plu(plulist);
-			//Console.WriteLine("상품코드를 입력하세요");
-            //input = Console.ReadLine();
+			int ck= plucheck.plu(plulist);
+			if(ck==1){
+			int ck2 =evtplu.evtplu(plulist);
+			}
             
-			/*while (input == "q") //만약 q를 누르면 scan종료
-            {
-				
-                
-		     }//end while
-			 */
+			
 			
 		}//end scanMenu
 	}//end ScanMenu class
 	
 	
 	class PluCheck{
-		EvtPluCheck evtplu;//행사상품 클래스 생성
+		
 		
 		
 			
@@ -214,7 +208,7 @@ public class Program
 			
 		}
 		
-		public void plu(List<PLUVO> plulist)
+		public int plu(List<PLUVO> plulist)
 		{
 			string input = Console.ReadLine();
 			foreach(PLUVO plu in plulist)
@@ -222,15 +216,12 @@ public class Program
 				if(plu.ProductCode.Contains(input))
 				{
 					Console.WriteLine("일치하는게 있구만");
-				}
-				else
-				{
-					Console.WriteLine("없다");
+					return 1;
 				}
 				
 			}
-			
-		
+			return 0;
+                             		
 			
 		}//end plu method
 	
@@ -246,9 +237,19 @@ public class Program
 			
 		}
 		
-		public void evtplu()
+		public int evtplu(List<PLUVO> plulist)
 		{
-			
+			string input = Console.ReadLine();
+			foreach(PLUVO plu in plulist)
+			{
+				if(plu.ProductCode.Contains(input))
+				{
+					Console.WriteLine("일치하는게 있구만");
+					return 1;
+				}
+				
+			}
+			return 0;
 		}//end evtplu method
 		
 	}//end EvtPluCheck 
