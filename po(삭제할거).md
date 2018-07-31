@@ -203,8 +203,10 @@ public class Program
         {
 			
 			int ck= plucheck.plu(plulist);
-			if(ck==1){
-			int ck2 =evtplu.evtplu(plulist);
+			
+			if(ck==1)
+			{
+			  int ck2 =evtplu.evtplu(evtplulist);
 			}
             
 			
@@ -216,8 +218,6 @@ public class Program
 	class PluCheck{
 		
 		
-		
-			
 		public PluCheck() //생성자
 		{
 			
@@ -252,10 +252,10 @@ public class Program
 			
 		}
 		
-		public int evtplu(List<PLUVO> plulist)
+		public int evtplu(List<EVTPLUVO> evtplulist)
 		{
 			string input = Console.ReadLine();
-			foreach(PLUVO plu in plulist)
+			foreach(EVTPLUVO plu in evtplulist)
 			{
 				if(plu.ProductCode.Contains(input))
 				{
