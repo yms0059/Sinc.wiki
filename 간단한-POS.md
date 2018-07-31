@@ -202,10 +202,11 @@ public class Program
 
         public void scanMenu() // 상품코드 스캔
         {
+			Console.WriteLine("상품 갯수르 입력하세요");
+			string input = Console.ReadLine();
+			
 			Console.WriteLine("상품코드를 입력하세요 완료가 되었다면 q를 눌러주세요");
 			
-		    string input= Console.ReadLine();
-			while(input=="q"){
 			
 			int ck= plucheck.plu(plulist);
 			int ck2=0;
@@ -219,7 +220,7 @@ public class Program
 			{
 				evt.evt(evtlist);
 			}
-			}
+			
 			
 			
 		}//end scanMenu
