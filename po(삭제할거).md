@@ -220,7 +220,7 @@ public class Program
                 {
                     plu2=evtplu.evtplu(evtplulist, input[i]);
                     Console.WriteLine(plu2);
-                    plu
+                    evt.evt(evtlist,plu2);
                 }
             }
 
@@ -301,6 +301,7 @@ public class Program
                 if (evt.EvtCode == input)
                 {
                     Console.WriteLine("일치하는게 있구만 plu3");
+
 
                 }
 
