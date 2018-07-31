@@ -223,9 +223,13 @@ public class Program
 				{
 					Console.WriteLine("일치하는게 있구만");
 				}
+				else
+				{
+					Console.WriteLine("없다");
+				}
 				
 			}
-			Console.WriteLine("없다");
+			
 		
 			
 		}//end plu method
