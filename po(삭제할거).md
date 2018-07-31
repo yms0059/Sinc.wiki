@@ -171,12 +171,18 @@ public class Program
 			plulist.Add(plu3);
 			plulist.Add(plu4);
 			plulist.Add(plu5);
+			
 			//EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
 			EVTPLUVO evtplu1 =new EVTPLUVO("0","900","10","1E");        //**상품코드, 행사금액, 율, **행사코드
 			EVTPLUVO evtplu2 =new EVTPLUVO("1","1600","20","2E");
 			EVTPLUVO evtplu3 =new EVTPLUVO("2","2100","30","3E");
 			EVTPLUVO evtplu4 =new EVTPLUVO("3","2800","30","4E");
 			EVTPLUVO evtplu5 =new EVTPLUVO("4","2500","50","5E");
+			evtplulist.Add(evtplu1);
+			evtplulist.Add(evtplu2);
+			evtplulist.Add(evtplu3);
+			evtplulist.Add(evtplu4);
+			evtplulist.Add(evtplu5);
 			
 			//EVT(행사조건)
 			EVTVO evt1 =new EVTVO("0","N","100","10");                  //**행사코드, 1+1상품, 금액에누리, 율에누리
@@ -184,6 +190,12 @@ public class Program
 			EVTVO evt3 =new EVTVO("2","N","300","30");
 			EVTVO evt4 =new EVTVO("3","Y","400","30");
 			EVTVO evt5 =new EVTVO("4","Y","500","50");
+			evtlist.Add(evt1);
+			evtlist.Add(evt2);
+			evtlist.Add(evt3);
+			evtlist.Add(evt4);
+			evtlist.Add(evt5);
+			
 			
         }
 
