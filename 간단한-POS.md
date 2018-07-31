@@ -174,7 +174,7 @@ public class Program
             string count = Console.ReadLine();
             int productcount = Convert.ToInt32(count);
             string[] input = new string[productcount];
-            string[] plu = new string[productcount];
+            double[] plu = new double[productcount];
             int hapsan = 0;
 
             Console.WriteLine("상품코드를 입력하세요");
@@ -231,7 +231,7 @@ public class Program
             evtlist.Add(evt5);
         }
 
-        public string plu(List<PLUVO> plulist, string input)
+        public double plu(List<PLUVO> plulist, string input)
         {
             foreach (PLUVO plu in plulist)
             {
@@ -240,12 +240,12 @@ public class Program
                     Console.WriteLine("일치하는게 있구만 plu1");
                     string plu2 = evtplu.evtplu(evtplulist, input);
                     Console.WriteLine(plu2);
-                    string plu3 = evt.evt(evtlist, plu2,plu.ProductPrice);
+                    double plu3 = evt.evt(evtlist, plu2,plu.ProductPrice);
                     //return plu.ProductCode;
                     return plu3;
                 }
             }
-            return "등록된 상품 코드가 없습니다.";
+            return 0;
         }//end plu method
 
 
@@ -280,13 +280,10 @@ public class Program
 
         }
 
-        public string evt(List<EVTVO> evtlist, string input, string price)
+        public double evt(List<EVTVO> evtlist, string input, string price)
         {
             int count_1E = 0;
-            int count_2E = 0;
-            int count_3E = 0;
-            int count_4E = 0;
-            int count_5E = 0;
+            double afterprice = Convert.ToInt32(price);
 
             foreach (EVTVO evt in evtlist)
             {
@@ -296,32 +293,33 @@ public class Program
                     switch (input)
                     {
                         case "1E":
+                            count_1E++;
                             if (count_1E % 2 == 0)
                             {
-                                return "0";
+                                return 0;
                             }
                             else
                             {
-                                return price;
+                                return afterprice;
                             }
                         case "2E":
-                            return "2";
+                            return afterprice-500;
 
                         case "3E":
-                            return "3";
+                            return afterprice-1000;
 
                         case "4E":
-                            return "4";
+                            return afterprice-1500;
 
                         case "5E":
-                            return "5";
+                            return afterprice-(afterprice*0.1);
 
                     }//end switch
 
                 }//end if
             }// end foreach
 
-            return "0";
+            return 0;
         }//end evt method
 
     }//end EvtCheck class
