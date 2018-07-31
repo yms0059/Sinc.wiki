@@ -282,6 +282,12 @@ public class Program
 
         public string evt(List<EVTVO> evtlist, string input, string price)
         {
+            int count_1E = 0;
+            int count_2E = 0;
+            int count_3E = 0;
+            int count_4E = 0;
+            int count_5E = 0;
+
             foreach (EVTVO evt in evtlist)
             {
                 if (evt.EvtCode == input)
@@ -290,8 +296,14 @@ public class Program
                     switch (input)
                     {
                         case "1E":
-                            return "1";
-
+                            if (count_1E % 2 == 0)
+                            {
+                                return "0";
+                            }
+                            else
+                            {
+                                return price;
+                            }
                         case "2E":
                             return "2";
 
