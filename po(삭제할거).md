@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public class Program
 {
+    static int count_1E = 0;
 
     //---------------------------Main-------------------------------------------
     public static void Main()
@@ -150,36 +151,67 @@ public class Program
     class ScanMenu
     {
         PluCheck plucheck; //상풍정보 클래스 생성
-        EvtPluCheck evtplu;//행사상품 클래스 생성
-        EvtCheck evt; //행사조건 클래스 생성
-
-        public string input = "";
         public List<PLUVO> plulist = new List<PLUVO>();
-        public List<EVTPLUVO> evtplulist = new List<EVTPLUVO>();
-        public List<EVTVO> evtlist = new List<EVTVO>();
 
         public ScanMenu() // 생성자
         {
             plucheck = new PluCheck();
             //PLU(상품정보)에 상품명, 상품 코드 상품가격 리스트에 추가
-            PLUVO plu1 = new PLUVO("바나나", "0", "1000");                 //상품명, **상품코드, 상품가격
-            PLUVO plu2 = new PLUVO("자몽", "1", "2000");
-            PLUVO plu3 = new PLUVO("사과", "2", "3000");
-            PLUVO plu4 = new PLUVO("배", "3", "4000");
-            PLUVO plu5 = new PLUVO("키위", "4", "5000");
+            PLUVO plu1 = new PLUVO("바나나", "1", "1000");                 //상품명, **상품코드, 상품가격
+            PLUVO plu2 = new PLUVO("자몽", "2", "2000");
+            PLUVO plu3 = new PLUVO("사과", "3", "3000");
+            PLUVO plu4 = new PLUVO("배", "4", "4000");
+            PLUVO plu5 = new PLUVO("키위", "5", "5000");
             plulist.Add(plu1);
             plulist.Add(plu2);
             plulist.Add(plu3);
             plulist.Add(plu4);
             plulist.Add(plu5);
+        }
 
+        public void scanMenu() // 상품코드 스캔
+        {
+            Console.WriteLine("상품 갯수르 입력하세요");
+            string count = Console.ReadLine();
+            int productcount = Convert.ToInt32(count);
+            string[] input = new string[productcount];
+            double[] plu = new double[productcount];
+            int hapsan = 0;
+
+            Console.WriteLine("상품코드를 입력하세요");
+            for (int i = 0; i < input.Length; i++)
+            {
+                input[i] = Console.ReadLine();
+                plu[i] = plucheck.plu(plulist, input[i]);
+                /* if (plu1 != input[i]) {
+                     Console.WriteLine("등록된 상품이 없습니다");
+                 }*/
+                Console.WriteLine(plu[i]);
+                hapsan = hapsan+Convert.ToInt32(plu[i]);
+            }
+            Console.WriteLine("합산은임마{0}",hapsan);
+
+        }//end scanMenu
+    }//end ScanMenu class
+
+
+    class PluCheck
+    {
+        EvtPluCheck evtplu;//행사상품 클래스 생성
+        public List<EVTPLUVO> evtplulist = new List<EVTPLUVO>();
+
+        EvtCheck evt; //행사조건 클래스 생성
+        public List<EVTVO> evtlist = new List<EVTVO>();
+
+        public PluCheck() //생성자
+        {
             evtplu = new EvtPluCheck();
             //EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
-            EVTPLUVO evtplu1 = new EVTPLUVO("0", "900", "10", "1E");        //**상품코드, 행사금액, 율, **행사코드
-            EVTPLUVO evtplu2 = new EVTPLUVO("1", "1600", "20", "2E");
-            EVTPLUVO evtplu3 = new EVTPLUVO("2", "2100", "30", "3E");
-            EVTPLUVO evtplu4 = new EVTPLUVO("3", "2800", "30", "4E");
-            EVTPLUVO evtplu5 = new EVTPLUVO("4", "2500", "50", "5E");
+            EVTPLUVO evtplu1 = new EVTPLUVO("1", "900", "10", "1E");        //**상품코드, 행사금액, 율, **행사코드
+            EVTPLUVO evtplu2 = new EVTPLUVO("2", "1600", "20", "2E");
+            EVTPLUVO evtplu3 = new EVTPLUVO("3", "2100", "30", "3E");
+            EVTPLUVO evtplu4 = new EVTPLUVO("4", "2800", "30", "4E");
+            EVTPLUVO evtplu5 = new EVTPLUVO("5", "2500", "50", "5E");
             evtplulist.Add(evtplu1);
             evtplulist.Add(evtplu2);
             evtplulist.Add(evtplu3);
@@ -198,64 +230,23 @@ public class Program
             evtlist.Add(evt3);
             evtlist.Add(evt4);
             evtlist.Add(evt5);
-
-
         }
 
-        public void scanMenu() // 상품코드 스캔
+        public double plu(List<PLUVO> plulist, string input)
         {
-            Console.WriteLine("상품 갯수르 입력하세요");
-            string count = Console.ReadLine();
-            int productcount = Convert.ToInt32(count);
-            string[] input = new string[productcount];
-            string plu1, plu2, plu3 = "0";
-
-            Console.WriteLine("상품코드를 입력하세요");
-            for (int i = 0; i < input.Length; i++)
-            {
-                input[i] = Console.ReadLine();
-                plu1 = plucheck.plu(plulist, input[i]);
-                Console.WriteLine(plu1);
-                if (plu1.Equals(input[i]))
-                {
-                    plu2=evtplu.evtplu(evtplulist, input[i]);
-                    Console.WriteLine(plu2);
-                    evt.evt(evtlist,plu2);
-                }
-            }
-
-
-            
-
-
-        }//end scanMenu
-    }//end ScanMenu class
-
-
-    class PluCheck
-    {
-        bool flag;
-
-        public PluCheck() //생성자
-        {
-
-        }
-
-        public string plu(List<PLUVO> plulist, string input)
-        {
-
             foreach (PLUVO plu in plulist)
             {
                 if (plu.ProductCode == input)
                 {
-                    flag = true;
                     Console.WriteLine("일치하는게 있구만 plu1");
-                    return plu.ProductCode;
+                    string plu2 = evtplu.evtplu(evtplulist, input);
+                    Console.WriteLine(plu2);
+                    double plu3 = evt.evt(evtlist, plu2,plu.ProductPrice);
+                    //return plu.ProductCode;
+                    return plu3;
                 }
-
             }
-            return "등록된 상품 코드가 없습니다.";
-
+            return 0;
         }//end plu method
 
 
@@ -263,12 +254,9 @@ public class Program
 
     class EvtPluCheck
     {
-        bool flag;
-        int productprice;
-
         public EvtPluCheck()
         {
-
+           
         }
 
         public string evtplu(List<EVTPLUVO> evtplulist, string plu1)
@@ -277,7 +265,6 @@ public class Program
             {
                 if (evtp.ProductCode.Equals(plu1))
                 {
-                    flag = true;
                     Console.WriteLine("일치하는게 있구만 plu2");
                     return evtp.EvtCode;
                 }
@@ -294,18 +281,46 @@ public class Program
 
         }
 
-        public void evt(List<EVTVO> evtlist, string input)
+        public double evt(List<EVTVO> evtlist, string input, string price)
         {
+            
+            double afterprice = Convert.ToInt32(price);
+
             foreach (EVTVO evt in evtlist)
             {
                 if (evt.EvtCode == input)
                 {
                     Console.WriteLine("일치하는게 있구만 plu3");
+                    switch (input)
+                    {
+                        case "1E":
+                            count_1E++;
+                            if (count_1E % 2 == 0)
+                            {
+                                return 0;
+                            }
+                            else
+                            {
+                                return afterprice;
+                            }
+                        case "2E":
+                            return afterprice-500;
 
+                        case "3E":
+                            return afterprice-1000;
 
-                }
+                        case "4E":
+                            return afterprice-1500;
 
-            }
+                        case "5E":
+                            return afterprice-(afterprice*0.1);
+
+                    }//end switch
+
+                }//end if
+            }// end foreach
+
+            return 0;
         }//end evt method
 
     }//end EvtCheck class
