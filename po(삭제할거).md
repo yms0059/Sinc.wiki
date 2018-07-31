@@ -151,6 +151,7 @@ public class Program
     {
         PluCheck plucheck; //상풍정보 클래스 생성
 		EvtPluCheck evtplu;//행사상품 클래스 생성
+		EvtCheck evt; //행사조건 클래스 생성
 		
         public string input = "";
 	    public List<PLUVO> plulist= new List<PLUVO>();
@@ -203,12 +204,17 @@ public class Program
         {
 			
 			int ck= plucheck.plu(plulist);
+			int ck2=0;
 			
 			if(ck==1)
 			{
-			  int ck2 =evtplu.evtplu(evtplulist);
+			   ck2=evtplu.evtplu(evtplulist);
 			}
             
+			if(ck2==1)
+			{
+				evt.evt(evtlist);
+			}
 			
 			
 		}//end scanMenu
@@ -244,7 +250,7 @@ public class Program
 	}//end PluCheck
 	
 	class EvtPluCheck {
-		EvtCheck evt; //행사조건 클래스 생성
+		
 		
 	
 		public EvtPluCheck()
@@ -277,9 +283,17 @@ public class Program
 			
 		}
 		
-		public void evt()
+		public void evt(List<EVTVO> evtlist)
 		{
-			
+			string input = Console.ReadLine();
+			foreach(EVTVO plu in evtlist)
+			{
+				if(plu.EvtCode.Contains(input))
+				{
+					Console.WriteLine("일치하는게 있구만");
+				}
+				
+			}
 		}//end evt method
 			
 	}//end EvtCheck class
