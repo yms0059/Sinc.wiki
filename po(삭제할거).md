@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using System.Collections;
-					
+
 public class Program
 {
+	
 		
 	//EVTPLU(행사상품)에 상품코드 행사코드 금액/원 리스트에 추가
 	EVTPLUVO evtplu1 =new EVTPLUVO("0","900","10","1E");        //**상품코드, 행사금액, 율, **행사코드
@@ -25,6 +23,7 @@ public class Program
 	//---------------------------Main-------------------------------------------
 	public static void Main()
 	{	
+		
          ScanMenu scanMenu = new ScanMenu();
          scanMenu.scanMenu(); // 메뉴 선택 메소드
 		
@@ -168,32 +167,38 @@ public class Program
         PluCheck plucheck; //상풍정보 클래스 생성
 		
         public string input = "";
-		
-        //PLU(상품정보)에 상품명, 상품 코드 상품가격 리스트에 추가
-		PLUVO plu1 = new PLUVO("바나나","0","1000");                 //상품명, **상품코드, 상품가격
-		PLUVO plu2 = new PLUVO("자몽","1","2000");
-		PLUVO plu3 = new PLUVO("사과","2","3000");
-		PLUVO plu4 = new PLUVO("배","3","4000");
-		PLUVO plu5 = new PLUVO("키위","4","5000");
+	    public List<PLUVO> plulist= new List<PLUVO>();
 
         public ScanMenu() // 생성자
         {
-            plucheck = new PluCheck();
+            plucheck = new PluCheck(); 
+		    //PLU(상품정보)에 상품명, 상품 코드 상품가격 리스트에 추가
+			PLUVO plu1 = new PLUVO("바나나","0","1000");                 //상품명, **상품코드, 상품가격
+			PLUVO plu2 = new PLUVO("자몽","1","2000");
+			PLUVO plu3 = new PLUVO("사과","2","3000");
+			PLUVO plu4 = new PLUVO("배","3","4000");
+			PLUVO plu5 = new PLUVO("키위","4","5000");
+			plulist.Add(plu1);
+			plulist.Add(plu2);
+			plulist.Add(plu3);
+			plulist.Add(plu4);
+			plulist.Add(plu5);
+			
         }
 
         public void scanMenu() // 메뉴 선택
         {
-			Console.WriteLine("상품코드를 입력하세요");
-            input = Console.ReadLine();
-            while (input == "q") //만약 q를 누르면 scan종료
+			
+			plucheck.plu(plulist);
+			//Console.WriteLine("상품코드를 입력하세요");
+            //input = Console.ReadLine();
+            
+			/*while (input == "q") //만약 q를 누르면 scan종료
             {
-				if(input.Equals(plu1.ProductCode))
-			{
-				Console.WriteLine("바나나구나");
-			}
-				//plucheck.plu(input);
+				
                 
 		     }//end while
+			 */
 			
 		}//end scanMenu
 	}//end ScanMenu class
@@ -209,12 +214,18 @@ public class Program
 			
 		}
 		
-		public void plu(string input)
+		public void plu(List<PLUVO> plulist)
 		{
-			/*if(input.Equals(plu1.ProductCode))
+			string input = Console.ReadLine();
+			foreach(PLUVO plu in plulist)
 			{
-				Console.WriteLine("바나나구나");
-			}*/
+				if(plu.ProductCode.Contains(input))
+				{
+					Console.WriteLine("일치하는게 있구만");
+				}
+				
+			}
+			Console.WriteLine("없다");
 		
 			
 		}//end plu method
