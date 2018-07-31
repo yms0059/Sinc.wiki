@@ -154,6 +154,8 @@ public class Program
 		
         public string input = "";
 	    public List<PLUVO> plulist= new List<PLUVO>();
+		public List<EVTPLUVO> evtplulist= new List<EVTPLUVO>();
+		public List<EVTVO> evtlist= new List<EVTVO>();
 
         public ScanMenu() // 생성자
         {
@@ -175,6 +177,7 @@ public class Program
 			EVTPLUVO evtplu3 =new EVTPLUVO("2","2100","30","3E");
 			EVTPLUVO evtplu4 =new EVTPLUVO("3","2800","30","4E");
 			EVTPLUVO evtplu5 =new EVTPLUVO("4","2500","50","5E");
+			
 			//EVT(행사조건)
 			EVTVO evt1 =new EVTVO("0","N","100","10");                  //**행사코드, 1+1상품, 금액에누리, 율에누리
 			EVTVO evt2 =new EVTVO("1","N","200","20");
