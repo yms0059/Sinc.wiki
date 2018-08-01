@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class Program
 {
     static int count_1E = 0;
-	static int count_2E = 20000;
+	static double count_2E = 20000;
 
     //---------------------------Main-------------------------------------------
     public static void Main()
@@ -199,10 +199,10 @@ public class Program
 				}
             }
 			
-			if(hapsan>10000)
+			if(hapsan>count_2E)
 			{
 			   hapsan = hapsan+(hapsan*0.05);
-			   Console.WriteLine("계산하진 금액이{1}이상시 5%로 할인 됩니다 계산한 최종 금액은 {0}입니다.",hapsan);
+			   Console.WriteLine("계산하진 금액이{0}이상시 5%로 할인 됩니다 계산한 최종 금액은 {1}입니다.",count_2E,hapsan);
 			}
 			else
 			{
