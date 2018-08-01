@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class Program
 {
     static int count_1E = 0;
+	static int count_2E = 20000;
 
     //---------------------------Main-------------------------------------------
     public static void Main()
@@ -161,7 +162,7 @@ public class Program
             PLUVO plu2 = new PLUVO("자몽", "2", "2000");
             PLUVO plu3 = new PLUVO("사과", "3", "3000");
             PLUVO plu4 = new PLUVO("배", "4", "4000");
-            PLUVO plu5 = new PLUVO("키위", "5", "5000");
+            PLUVO plu5 = new PLUVO("키위", "6", "5000");
             plulist.Add(plu1);
             plulist.Add(plu2);
             plulist.Add(plu3);
@@ -171,25 +172,41 @@ public class Program
 
         public void scanMenu() // 상품코드 스캔
         {
-            Console.WriteLine("상품 갯수르 입력하세요");
+            Console.WriteLine("상품 갯수를 입력하세요");
             string count = Console.ReadLine();
             int productcount = Convert.ToInt32(count);
             string[] input = new string[productcount];
             double[] plu = new double[productcount];
-            int hapsan = 0;
+            double hapsan = 0;
 
             Console.WriteLine("상품코드를 입력하세요");
             for (int i = 0; i < input.Length; i++)
             {
                 input[i] = Console.ReadLine();
                 plu[i] = plucheck.plu(plulist, input[i]);
-                /* if (plu1 != input[i]) {
+                if(plu[i]==0) 
+				{
                      Console.WriteLine("등록된 상품이 없습니다");
-                 }*/
-                Console.WriteLine(plu[i]);
-                hapsan = hapsan+Convert.ToInt32(plu[i]);
+                 }
+				else if(plu[i]==0.1)
+				{
+					hapsan=hapsan-Convert.ToInt32(plu[i]);
+				}
+				else
+				{
+                    Console.WriteLine(plu[i]);
+					hapsan = hapsan+Convert.ToInt32(plu[i]);
+				}
             }
-            Console.WriteLine("합산은임마{0}",hapsan);
+			if(hapsan>count_2E)
+			{
+			   hapsan = hapsan+(hapsan*0.05);
+				Console.WriteLine("계산하진 금액이{1}이상시 5%로 할인 됩니다 계산한 최종 금액은 {0}입니다.",hapsan);
+			}
+			else
+			{
+               Console.WriteLine("계산한 최종 금액은 {0}입니다.",hapsan);
+			}
 
         }//end scanMenu
     }//end ScanMenu class
@@ -238,11 +255,17 @@ public class Program
             {
                 if (plu.ProductCode == input)
                 {
-                    Console.WriteLine("일치하는게 있구만 plu1");
+					Console.WriteLine("{0}",plu.ProductName);
                     string plu2 = evtplu.evtplu(evtplulist, input);
-                    Console.WriteLine(plu2);
+					if(plu2.Equals("0"))
+					{
+						return Convert.ToDouble(plu.ProductPrice);
+					}
                     double plu3 = evt.evt(evtlist, plu2,plu.ProductPrice);
-                    //return plu.ProductCode;
+					if(plu3==0)
+					{
+						return Convert.ToDouble(plu.ProductPrice);
+					}
                     return plu3;
                 }
             }
@@ -265,11 +288,11 @@ public class Program
             {
                 if (evtp.ProductCode.Equals(plu1))
                 {
-                    Console.WriteLine("일치하는게 있구만 plu2");
+					Console.WriteLine("{0}상품코드는 행사상품입니다.",evtp.ProductCode);
                     return evtp.EvtCode;
                 }
             }
-            return "등록된 상품 코드가 없습니다";
+            return "0";
         }//end evtplu method
 
     }//end EvtPluCheck 
@@ -290,14 +313,15 @@ public class Program
             {
                 if (evt.EvtCode == input)
                 {
-                    Console.WriteLine("일치하는게 있구만 plu3");
+					Console.WriteLine("{0}는 행사가 적용됩니다",input);
                     switch (input)
                     {
                         case "1E":
                             count_1E++;
                             if (count_1E % 2 == 0)
                             {
-                                return 0;
+								Console.WriteLine("1+1행사입니다.");
+                                return 0.1;
                             }
                             else
                             {
@@ -314,6 +338,8 @@ public class Program
 
                         case "5E":
                             return afterprice-(afterprice*0.1);
+						default :
+							return 0;
 
                     }//end switch
 
