@@ -198,10 +198,11 @@ public class Program
 					hapsan = hapsan+Convert.ToInt32(plu[i]);
 				}
             }
-			if(hapsan>count_2E)
+			
+			if(hapsan>10000)
 			{
 			   hapsan = hapsan+(hapsan*0.05);
-				Console.WriteLine("계산하진 금액이{1}이상시 5%로 할인 됩니다 계산한 최종 금액은 {0}입니다.",hapsan);
+			   Console.WriteLine("계산하진 금액이{1}이상시 5%로 할인 됩니다 계산한 최종 금액은 {0}입니다.",hapsan);
 			}
 			else
 			{
@@ -328,15 +329,19 @@ public class Program
                                 return afterprice;
                             }
                         case "2E":
+						    Console.WriteLine("500원 할인 행사입니다.");
                             return afterprice-500;
 
                         case "3E":
+						    Console.WriteLine("1000원 할인 행사입니다.");
                             return afterprice-1000;
 
                         case "4E":
+							Console.WriteLine("1500원 할인 행사입니다.");
                             return afterprice-1500;
 
                         case "5E":
+						    Console.WriteLine("10%할인 행사입니다..");
                             return afterprice-(afterprice*0.1);
 						default :
 							return 0;
