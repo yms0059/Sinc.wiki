@@ -12,43 +12,39 @@ https://github.com/baemikyeong/Blinkling/blob/master/app/src/main/java/com/examp
 
 # callback예제
 
-`public interface CallbackEvent `
-`{  `
-    `public void callbackMethod();`
-`}`
+public interface CallbackEvent 
+{  
+    public void callbackMethod();
+}
 
+public class EventRegistration {  
+    private CallbackEvent callbackEvent;
 
+    public EventRegistration(CallbackEvent event){
+        callbackEvent = event;
+    }
 
-`public class EventRegistration {  `
-    `private CallbackEvent callbackEvent;`
+    public void doWork(){
+        callbackEvent.callbackMethod();
+    }
+}
 
-    `public EventRegistration(CallbackEvent event){`
-        `callbackEvent = event;`
-    `}`
+public class EventApplication {
 
-    `public void doWork(){`
-        `callbackEvent.callbackMethod();`
-    `}`
-`}`
+    public static void main(String[] args) {
+        CallbackEvent callbackEvent = new CallbackEvent(){
 
-`public class EventApplication {`
+            @Override
+            public void callbackMethod() {
+                System.out.println("call callback method from callee");
+            }
 
-    `public static void main(String[] args) {`
-        `CallbackEvent callbackEvent = new CallbackEvent(){`
+        };
 
-            `@Override`
-            `public void callbackMethod() {`
-                `System.out.println("call callback method from callee");`
-            `}`
-
-        `};`
-
-        `EventRegistration eventRegistration = new EventRegistration(callbackEvent);`
-        `eventRegistration.doWork();`
-    `}`
-`}`
-
-
+        EventRegistration eventRegistration = new EventRegistration(callbackEvent);
+        eventRegistration.doWork();
+    }
+}
 
 
 # Thread 예제
