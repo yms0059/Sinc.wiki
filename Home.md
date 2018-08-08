@@ -12,6 +12,7 @@ https://github.com/baemikyeong/Blinkling/blob/master/app/src/main/java/com/examp
 
 # callback예제
 
+'''
 public interface CallbackEvent 
 {  
     public void callbackMethod();
@@ -49,11 +50,14 @@ public class EventApplication {
         eventRegistration.doWork();
     }
 }
+'''
+
 
 # Thread 예제
 
 ----------------------------------------------------------------------------------------
-a
+
+'''
 private void button1_Click(object sender, EventArgs e)
  {
             Thread thread1 = new Thread(new ThreadStart(ThreadGOGO));
@@ -107,7 +111,7 @@ private void ProgValueSetting(int var)
 {
             progressBar1.Value = var;
  }
-
+'''
 
 
 
