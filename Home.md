@@ -18,7 +18,7 @@ public interface CallbackEvent
     public void callbackMethod();
 }
 
--------------------------------------------------
+
 
 public class EventRegistration {  
     private CallbackEvent callbackEvent;
@@ -31,8 +31,6 @@ public class EventRegistration {
         callbackEvent.callbackMethod();
     }
 }
-
--------------------------------------------------
 
 public class EventApplication {
 
@@ -55,7 +53,6 @@ public class EventApplication {
 
 # Thread 예제
 
-----------------------------------------------------------------------------------------
 
 '''
 private void button1_Click(object sender, EventArgs e)
@@ -82,7 +79,6 @@ private void ThreadGOGO()
             }
  }
 
----------------------------------------------------------------------------------------
 //코드4 
 private void button1_Click(object sender, EventArgs e)
  {
