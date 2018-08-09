@@ -9,6 +9,8 @@ https://github.com/search?q=detect+eye+blink+using+google+vision+api&type=Code
 # 구글 비전 Eye Blink 웹에서 띄우기 예제
 https://github.com/baemikyeong/Blinkling/blob/master/app/src/main/java/com/example/hyemin/blinkling/Webview/WebviewFragment.java
 
+# 구글 비전 졸음운전
+https://github.com/rohan23chhabra/Oculus-Apertor/tree/6e180e029438204d811779d7c7acf9c082550992
 
 # callback예제
 
