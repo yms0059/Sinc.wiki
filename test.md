@@ -1,7 +1,11 @@
-````
-print("Hello, " + "World")
-language = "파이썬"
-print("우리가 배울것은" + language)
-
-print("3" + "5")
-````
+##### Quiz 2
+- `print(int(2.5) + int(3.8) > int(str(1) + str(2)))` / 6.3 > 12 -> False
+- `print((12 >= 10 and not 3 > 4) or 3 ** 2 != 9)` / (True and True) or False -> True
+- `print(True and (True or False))` / True and True -> True
+- `print(not True or (True and False))` / False or False -> False
+- `print(False == False)` / True
+- `print(type(4 / 2))` / <class 'float'>
+- `print(type("True"))` / <class 'string'>
+- `print(type(10 <= 7))` / <class 'bool'>
+- `print(type(2.0 ** 3))` / <class 'float'>
+- `print(type(2 * 3 == 6))` / <class 'bool'>
