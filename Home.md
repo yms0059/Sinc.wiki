@@ -5,6 +5,9 @@ http://coding-factory.tistory.com/31
 https://github.com/greentarte/Android/tree/cf7414f19e9fb7b395f4f1d8d12bf31e86d2c250
 http://coding-factory.tistory.com/32?category=758272
 
+https://github.com/ParkHeemang?tab=repositories
+https://github.com/ho9036/Jvdp-master/blob/15069efe1708e512802f26937abd7ebf205b81eb/app/src/main/java/com/example/administrator/jvdp/HttpActivity/Task.java
+
 Welcome to the Sinc wiki!
 
 # 구글 비전
