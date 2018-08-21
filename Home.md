@@ -3,7 +3,7 @@ http://blog.naver.com/PostView.nhn?blogId=eoen012&logNo=221010262072&redirect=Dl
 http://macaronics.net/index.php/m02/android/view/308
 http://coding-factory.tistory.com/31
 https://github.com/greentarte/Android/tree/cf7414f19e9fb7b395f4f1d8d12bf31e86d2c250
-
+http://coding-factory.tistory.com/32?category=758272
 
 Welcome to the Sinc wiki!
 
