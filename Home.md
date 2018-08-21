@@ -1,4 +1,5 @@
 https://github.com/Ali-Ussama/Dr-Joey
+http://blog.naver.com/PostView.nhn?blogId=eoen012&logNo=221010262072&redirect=Dlog&widgetTypeCall=true
 
 Welcome to the Sinc wiki!
 
