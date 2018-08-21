@@ -1,6 +1,7 @@
 https://github.com/Ali-Ussama/Dr-Joey
 http://blog.naver.com/PostView.nhn?blogId=eoen012&logNo=221010262072&redirect=Dlog&widgetTypeCall=true
 http://macaronics.net/index.php/m02/android/view/308
+http://coding-factory.tistory.com/31
 
 Welcome to the Sinc wiki!
 
